@@ -5,8 +5,7 @@ import parsel
 import html2text
 import re
 import time
-from parsel import Selector, SelectorList
-
+from parsel import Selector
 
 def clean_html_to_markdown(html: str) -> str:
     """
@@ -75,7 +74,7 @@ def clean_html_to_markdown(html: str) -> str:
     return text.strip()
 
 def FetchUrl(url, headers):
-    r = requests.get(url, headers)
+    r = requests.get(url, headers, timeout=5)
     r.raise_for_status()
     r.encoding = "utf-8"
     return r.text
@@ -94,7 +93,7 @@ def SaveMarkdownFile(title, text):
     title = title.replace(":", "：")
     title = title.replace("*", "x")
     title = title.replace("?", "？")
-    with open("/Users/charon/Desktop/大学/Python/travel_assistant/data/raw/Markdown/" + title + ".md", 'w', encoding='utf-8') as f:
+    with open("/Users/charon/Desktop/大学/Python/travel_assistant/data/raw/Markdown_/" + title + ".md", 'w', encoding='utf-8') as f:
         f.write(text)
 
 def SaveCsvFile(filepath, info):
@@ -109,8 +108,8 @@ def wait():
 def GetContent(html):
     selector = parsel.Selector(html)
     link_list = selector.css('.b_strategy_list .list_item .tit a::attr(href)').getall()
-    head = [["位置", "标题", "链接", "出发日期", "天数", "花费（人均）", "同行人", "玩法"]]
-    filepath = '/Users/charon/Desktop/大学/Python/travel_assistant/data/raw/csv/info.csv'
+    head = [["位置", "链接", "标题", "出发日期", "天数", "花费（人均）", "同行人", "玩法"]]
+    filepath = '/Users/charon/Desktop/大学/Python/travel_assistant/data/raw/csv/info_1.csv'
     SaveCsvFile(filepath, head)
     flag = 1
     for link in link_list:
@@ -136,23 +135,12 @@ def GetContent(html):
         flag = flag + 1
         wait()
 
-
-
-
-
-
-
-
-
 headers = {
-    'cookie':'QN1=0001470030686aba53f80fa9; QN300=s%3Dbing; QN99=1504; QN205=s%3Dbing; QN277=s%3Dbing; QN269=C2EC4141E23211EFAE6786097F35BB77; _i=DFiEuMsf3Zyw_R-6_xdcp7sZ-Lvw; QN601=25cb599d67c60eddad72ba714536093a; QN48=0000f3802f106aba54007518; quinn=a5d790c0c920f1a24ee23b2010f11c4647a30f0ecc277c046408c08fe1122e1e1aae1dbda56ac2c7511e5f805ab303fb; fid=be194843-ac1d-45cb-a0e5-b0e0a0b22219; _vi=i3Qbzc8cfhN4nLQehlbQ8r2QWIZv0ITwUL2hVIR2eggTcY6-zrHxGyBlPzpJdddJO4RvAo2xF8VF0IYDkAEvEa-x67yKW7s6qaMVBIVbVbrVAGm6IXjjvVnWBe0oN5ZejBKEiVTC6_2Ghi11zok1XWyL7N790IqJX6CPD6y8vqTz; qunar-assist={%22version%22:%2220211215173359.925%22%2C%22show%22:false%2C%22audio%22:false%2C%22speed%22:%22middle%22%2C%22zomm%22:1%2C%22cursor%22:false%2C%22pointer%22:false%2C%22bigtext%22:false%2C%22overead%22:false%2C%22readscreen%22:false%2C%22theme%22:%22default%22}; QN267=388499819abb7bf46; csrfToken=kJ2r8Epa2iqdWCirIXreGmjsuPdIJ7kB; ariaDefaultTheme=undefined; QN271=1d1d08be-41e2-45cc-82d6-a9013d0d129d',
+    'cookie': 'QN1=0001470030686aba53f80fa9; QN300=s%3Dbing; QN99=1504; QN269=C2EC4141E23211EFAE6786097F35BB77; _i=DFiEuMsf3Zyw_R-6_xdcp7sZ-Lvw; QN601=25cb599d67c60eddad72ba714536093a; QN48=0000f3802f106aba54007518; quinn=a5d790c0c920f1a24ee23b2010f11c4647a30f0ecc277c046408c08fe1122e1e1aae1dbda56ac2c7511e5f805ab303fb; fid=be194843-ac1d-45cb-a0e5-b0e0a0b22219; QN205=s%3Dbing; QN277=s%3Dbing; qunar-assist={%22version%22:%2220211215173359.925%22%2C%22show%22:false%2C%22audio%22:false%2C%22speed%22:%22middle%22%2C%22zomm%22:1%2C%22cursor%22:false%2C%22pointer%22:false%2C%22bigtext%22:false%2C%22overead%22:false%2C%22readscreen%22:false%2C%22theme%22:%22default%22}; csrfToken=uwoj1x6W5UEP2CkCgzlTbgLghIj2EMwF; _vi=-ngVRH7rQlfyNCOsJSZqLgUuM1ws0nWy-csdGSQEDqiCzJklDhQ9RDCIpaYjx6wB_t7CIfEILAlRxmDFIBqhQpGU6pslrySdZObJLPhthg52Tu-o2PWm1UtH9F6KJ2GF74LrkL4m245qo6bM_PdGwf23aCR9qejdGG3wQqIOPWGn; RT=s=1739836790346&r=https%3A%2F%2Fflight.qunar.com%2F; QN267=3884998192a14bbf1; ariaDefaultTheme=undefined; QN271=42956137-7b7b-4c43-8676-03d495ba7083',
     'referer':'https://travel.qunar.com/',
-    'user-agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36 Edg/132.0.0.0'
+    'user-agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 Edg/133.0.0.0'
 }
-# url = 'https://travel.qunar.com/travelbook/list.htm?page=1&order=hot_heat'
-# html_data = FetchUrl(url, headers)
-# GetContent(html_data)
-for page in range(1, 201):
+for page in range(106, 201):
     print("正在爬取第" + str(page) + "页")
     url = 'https://travel.qunar.com/travelbook/list.htm?page=' + str(page) + '&order=hot_heat'
     print(url)
@@ -160,28 +148,3 @@ for page in range(1, 201):
     GetContent(html_data)
 
 print("爬虫完成")
-# selector = parsel.Selector(html_data)
-# link_list = selector.css('.b_strategy_list .list_item .tit a::attr(href)').getall()
-# https://travel.qunar.com/travelbook/note/7880100
-# for link in link_list:
-#     link = 'https://travel.qunar.com/travelbook/note/' + link.replace('/youji/', '')
-#     detail_html = requests.get(url=link, headers=headers).text
-#     detail_selector = parsel.Selector(detail_html)
-#     position = detail_selector.css('.b_crumb_cont *:nth-child(3)::text').get()
-#     title = detail_selector.css('#booktitle::text').get()
-#     date = detail_selector.css('#js_mainleft > div.b_foreword > ul > li.f_item.when > p > span.data::text').get()
-#     days = detail_selector.css('#js_mainleft > div.b_foreword > ul > li.f_item.howlong > p > span.data::text').get()
-#     cost = detail_selector.css('#js_mainleft > div.b_foreword > ul > li.f_item.howmuch > p > span.data::text').get()
-#     partner = detail_selector.css('#js_mainleft > div.b_foreword > ul > li.f_item.who > p > span.data::text').get()
-#     play_list = detail_selector.css('#js_mainleft > div.b_foreword > ul > li.f_item.how > p > span.data::text').getall()
-#     play = ''.join(play_list)
-#     content = detail_selector.css('#tpl_1')
-#     content_html = "\n".join(content.getall())
-#     text = clean_html_to_markdown(content_html)
-#     print(text)
-#     print(content_html)
-    # print(position, title, date, days, cost, partner, play, content)
-
-# <a href="https://travel.qunar.com/p-oi722592-wuhanbowuguan" target="_blank" data-beacon="poi_link" class="link_dest">武汉博物馆</a>
-
-# #ele-3812387-2 > div.bottom > div.e_img_schedule > div > dl:nth-child(2) > dd > div > p > a
