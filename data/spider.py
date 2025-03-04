@@ -1,4 +1,4 @@
-from random import randint
+import random
 import pandas as pd
 import requests
 import parsel
@@ -6,6 +6,20 @@ import html2text
 import re
 import time
 from parsel import Selector
+
+# 读取代理池CSV文件并转换为代理列表
+def load_proxy_pool(file_path):
+    # 读取CSV文件
+    proxy_df = pd.read_csv(file_path)
+    # 合并IP地址和端口，形成代理列表
+    proxy_list = [
+        f"http://{ip}:{port}"
+        for ip, port in zip(proxy_df['IP Address'], proxy_df['Port Number'])
+    ]
+    return proxy_list
+
+# 加载代理池
+proxy_pool = load_proxy_pool('/Users/charon/Desktop/University/Python/travel_assistant/data/Proxy List.csv')
 
 def clean_html_to_markdown(html: str) -> str:
     """
@@ -74,7 +88,12 @@ def clean_html_to_markdown(html: str) -> str:
     return text.strip()
 
 def FetchUrl(url, headers):
-    r = requests.get(url, headers, timeout=5)
+    # # 随机选择一个代理
+    # proxy = {
+    #     "http": random.choice(proxy_pool),
+    #     "https": random.choice(proxy_pool)
+    # }
+    r = requests.get(url, headers=headers, timeout=5)
     r.raise_for_status()
     r.encoding = "utf-8"
     return r.text
@@ -93,7 +112,7 @@ def SaveMarkdownFile(title, text):
     title = title.replace(":", "：")
     title = title.replace("*", "x")
     title = title.replace("?", "？")
-    with open("/Users/charon/Desktop/大学/Python/travel_assistant/data/raw/Markdown_/" + title + ".md", 'w', encoding='utf-8') as f:
+    with open("/Users/charon/Desktop/University/Python/travel_assistant/data/raw/Markdown_2025.2.25/" + title + ".md", 'w', encoding='utf-8') as f:
         f.write(text)
 
 def SaveCsvFile(filepath, info):
@@ -101,7 +120,7 @@ def SaveCsvFile(filepath, info):
     dataframe.to_csv(filepath, encoding='utf_8_sig', mode='a', index=False, sep=',', header=False)
 
 def wait():
-    t = randint(0, 3)
+    t = random.randint(3, 5)
     print("wait -- ", str(t), "s")
     time.sleep(t)
 
@@ -109,7 +128,7 @@ def GetContent(html):
     selector = parsel.Selector(html)
     link_list = selector.css('.b_strategy_list .list_item .tit a::attr(href)').getall()
     head = [["位置", "链接", "标题", "出发日期", "天数", "花费（人均）", "同行人", "玩法"]]
-    filepath = '/Users/charon/Desktop/大学/Python/travel_assistant/data/raw/csv/info_1.csv'
+    filepath = '/Users/charon/Desktop/University/Python/travel_assistant/data/raw/csv/info_2025.2.25.csv'
     SaveCsvFile(filepath, head)
     flag = 1
     for link in link_list:
@@ -136,11 +155,11 @@ def GetContent(html):
         wait()
 
 headers = {
-    'cookie': 'QN1=0001470030686aba53f80fa9; QN300=s%3Dbing; QN99=1504; QN269=C2EC4141E23211EFAE6786097F35BB77; _i=DFiEuMsf3Zyw_R-6_xdcp7sZ-Lvw; QN601=25cb599d67c60eddad72ba714536093a; QN48=0000f3802f106aba54007518; quinn=a5d790c0c920f1a24ee23b2010f11c4647a30f0ecc277c046408c08fe1122e1e1aae1dbda56ac2c7511e5f805ab303fb; fid=be194843-ac1d-45cb-a0e5-b0e0a0b22219; QN205=s%3Dbing; QN277=s%3Dbing; qunar-assist={%22version%22:%2220211215173359.925%22%2C%22show%22:false%2C%22audio%22:false%2C%22speed%22:%22middle%22%2C%22zomm%22:1%2C%22cursor%22:false%2C%22pointer%22:false%2C%22bigtext%22:false%2C%22overead%22:false%2C%22readscreen%22:false%2C%22theme%22:%22default%22}; csrfToken=uwoj1x6W5UEP2CkCgzlTbgLghIj2EMwF; _vi=-ngVRH7rQlfyNCOsJSZqLgUuM1ws0nWy-csdGSQEDqiCzJklDhQ9RDCIpaYjx6wB_t7CIfEILAlRxmDFIBqhQpGU6pslrySdZObJLPhthg52Tu-o2PWm1UtH9F6KJ2GF74LrkL4m245qo6bM_PdGwf23aCR9qejdGG3wQqIOPWGn; RT=s=1739836790346&r=https%3A%2F%2Fflight.qunar.com%2F; QN267=3884998192a14bbf1; ariaDefaultTheme=undefined; QN271=42956137-7b7b-4c43-8676-03d495ba7083',
+    'cookie': 'QN1=0001470030686aba53f80fa9; QN300=s%3Dbing; QN99=1504; QN269=C2EC4141E23211EFAE6786097F35BB77; _i=DFiEuMsf3Zyw_R-6_xdcp7sZ-Lvw; QN601=25cb599d67c60eddad72ba714536093a; QN48=0000f3802f106aba54007518; quinn=a5d790c0c920f1a24ee23b2010f11c4647a30f0ecc277c046408c08fe1122e1e1aae1dbda56ac2c7511e5f805ab303fb; fid=be194843-ac1d-45cb-a0e5-b0e0a0b22219; QN205=s%3Dbing; qunar-assist={%22version%22:%2220211215173359.925%22%2C%22show%22:false%2C%22audio%22:false%2C%22speed%22:%22middle%22%2C%22zomm%22:1%2C%22cursor%22:false%2C%22pointer%22:false%2C%22bigtext%22:false%2C%22overead%22:false%2C%22readscreen%22:false%2C%22theme%22:%22default%22}; QN277=s%3Dbing; csrfToken=8HDYamSnYLHYVkKsoHFnjkmWk3DqB36r; _vi=zrm_j3_-wsQV88HKIhGB1rNmvvVHAxfuNPMM_WeV6ecZyweFo934pvgiTKJt32N4Hd4uKZA-z-3NtROU4VGmNTF0tTkjf5qXyx8HJxpISsDCAkFwQL_6j3Mts4jsd_QNyZkx_TJIkm7fz_cjru15a5FXU0qY4crxuiTz9GVa0uXl; RT=s=1740442029132&r=https%3A%2F%2Fflight.qunar.com%2F; QN267=3884998197f91a1a0; ariaDefaultTheme=undefined; QN271=c264f427-d09d-4b0c-af73-b4c36b100a8a',
     'referer':'https://travel.qunar.com/',
     'user-agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 Edg/133.0.0.0'
 }
-for page in range(106, 201):
+for page in range(165, 201):
     print("正在爬取第" + str(page) + "页")
     url = 'https://travel.qunar.com/travelbook/list.htm?page=' + str(page) + '&order=hot_heat'
     print(url)

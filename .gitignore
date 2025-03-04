@@ -1,2 +1,6 @@
 .idea
 .venv
+/data/raw/
+/data/raw/Markdown/
+/data/raw/csv/
+/data/raw/Markdown_/

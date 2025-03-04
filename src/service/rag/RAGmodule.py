@@ -12,7 +12,7 @@ from pymilvus import (
     utility
 )
 from langchain_openai import OpenAIEmbeddings
-from splitter import split_text
+from src.service.rag.splitter import split_text
 
 os.environ['TERM'] = 'xterm-256color'
 
