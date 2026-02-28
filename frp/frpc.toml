@@ -1,0 +1,10 @@
+serverAddr = "8.133.248.35"
+serverPort = 7000
+auth.token = "12345678"
+
+[[proxies]]
+name = "test_http"
+type = "http"
+localIP = "127.0.0.1"
+localPort = 8080
+customDomains = ["www.libao.xyz"]

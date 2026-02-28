@@ -1,6 +1,43 @@
-.idea
-.venv
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# 环境变量 (敏感信息)
+.env
+env/.env
+
+# 数据文件
 /data/raw/
-/data/raw/Markdown/
-/data/raw/csv/
-/data/raw/Markdown_/
+/data/processed/VectorStore.nosync/
+/data/processed/VectorStore_history.nosync/
+*.nosync/
+
+# Node.js (前端)
+src/my-app/node_modules/
+src/my-app/build/
+
+# OS 文件
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+
+# Proxy 数据
+/data/Proxy*.csv
+/data/Proxy*.txt
+
+# Docker volumes
+/data/processed/VectorStore.nosync/
