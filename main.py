@@ -10,8 +10,9 @@ from src.service.api.chat import router as chat_router
 app = FastAPI(title=settings.app_name)
 # 精确配置允许的来源（根据你的前端地址）
 ALLOWED_ORIGINS = [
-    "http://www.libao.xyz:3000",
-    "http://www.libao.xyz"  # 可选：开发环境
+    "http://localhost:3000",
+    # 生产环境请替换为你的实际域名
+    # "http://your-domain.com:3000",
 ]
 
 # 允许跨域请求（CORS）

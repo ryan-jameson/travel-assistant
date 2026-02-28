@@ -8,8 +8,9 @@ export function AuthProvider({
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(localStorage.getItem('token'));
   const login = async (username, password) => {
+        const API_BASE = process.env.REACT_APP_API_BASE || 'http://localhost:8000';
         const response = await axios.post(
-    'http://8.133.248.35:8000/users/login',
+    `${API_BASE}/users/login`,
     // 使用URL编码格式（若后端要求表单提交）
     `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`,
     {

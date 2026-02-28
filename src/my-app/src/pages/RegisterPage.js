@@ -35,7 +35,8 @@ export default function RegisterPage() {
       setLoading(true);
 
       // 调用后端注册API
-      await axios.post('http://8.133.248.35:8000/users/register', {
+      const API_BASE = process.env.REACT_APP_API_BASE || 'http://localhost:8000';
+      await axios.post(`${API_BASE}/users/register`, {
         username: values.username,
         password: values.password
       });

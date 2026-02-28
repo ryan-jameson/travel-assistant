@@ -1,10 +1,10 @@
-serverAddr = "8.133.248.35"
+serverAddr = "your-server-ip"
 serverPort = 7000
-auth.token = "12345678"
+auth.token = "your-frp-token"
 
 [[proxies]]
 name = "test_http"
 type = "http"
 localIP = "127.0.0.1"
 localPort = 8080
-customDomains = ["www.libao.xyz"]
+customDomains = ["your-domain.com"]

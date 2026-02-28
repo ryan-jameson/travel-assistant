@@ -16,7 +16,8 @@ export default function TravelAssistant() {
     console.log('当前auth状态:', { token, user });
     if (!token || !user) return;
     
-    const socket = new WebSocket(`ws://8.133.248.35:8000/chat/ws/itinerary?user_name=${user.username}`);
+    const WS_BASE = (process.env.REACT_APP_API_BASE || 'http://localhost:8000').replace(/^http/, 'ws');
+    const socket = new WebSocket(`${WS_BASE}/chat/ws/itinerary?user_name=${user.username}`);
     ws.current = socket;
     
     socket.onopen = () => {

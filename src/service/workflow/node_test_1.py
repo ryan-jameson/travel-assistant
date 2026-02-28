@@ -16,8 +16,8 @@ config = {
         "provider": "milvus",
         "config": {
             "collection_name": "chat_history",
-            "url": "http://localhost:19530",
-            "token": "8e4b8ca8cf2c67",
+            "url": os.getenv("MILVUS_URL", "http://localhost:19530"),
+            "token": os.getenv("MILVUS_TOKEN", ""),
         }
     }
 }
